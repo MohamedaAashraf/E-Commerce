@@ -1,0 +1,28 @@
+{% extends 'ask_yourtube/base.html' %}
+{% load static %}
+
+{% block title %}Your Videos{% endblock %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="">
+            <h2 class="m-4 text-center text-light">Your Files Library</h2>
+        </div>
+        {% for video in videos %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card shadow-lg p-3 mb-5 bg-secondary text-white  rounded-5" style="min-height: 250px;">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title border-bottom pb-2 rounded-3 d-flex justify-content-between align-items-center">{{ video.video_title|truncatechars:20 }} <small style="font-size: 10px;">({{ video.created_at|date:"F d, Y" }})</small></h5> 
+                        <p class="card-text" style="font-size: 14px;">{{ video.summary|truncatechars:190 }}</p>
+                        <a href="{% url 'ask-yourtube:video-details' video.id %}?user_id={{ user_id }}" class="btn btn-primary mt-auto rounded-5 shadow-lg">View Details</a> 
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <h4 class="mt-4 mb-4 text-center text-light">You didn't upload any files.</h4>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
